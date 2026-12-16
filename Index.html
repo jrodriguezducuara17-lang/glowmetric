@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="Exploración facial gratuita y privada en tu navegador.">
+<title>GlowMetric — Face Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#080808;--panel:#151515;--line:#333;--muted:#aaa;--white:#f5f5f5}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -18%,#303030 0%,#111 34%,#080808 70%);color:var(--white);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+.wrap{width:min(1080px,calc(100% - 32px));margin:auto;padding:26px 0 52px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:46px}.brand{font-weight:900;letter-spacing:.2em;font-size:20px}.brand span{color:#8f8f8f}
+button,.file{border:1px solid #555;border-radius:14px;padding:14px 16px;min-height:52px;background:#f1f1f1;color:#111;font-weight:750;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;transition:background .18s,border-color .18s,transform .18s}
+button:hover,.file:hover{border-color:#aaa;transform:translateY(-1px)}button:focus-visible,.file:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.secondary{background:#1b1b1b;color:#eee;border-color:#444}button:disabled{opacity:.42;cursor:not-allowed;transform:none}
+.lang{border-radius:99px;background:#171717;color:#fff;border-color:#444;padding:9px 15px;min-height:40px}
+.hero{text-align:center;margin:0 auto 38px;max-width:700px}.eyebrow{font-size:10px;letter-spacing:.23em;color:#aaa;font-weight:800}
+h1{font-size:clamp(38px,7vw,66px);letter-spacing:-.06em;line-height:1.02;margin:14px 0;font-weight:850}
+.hero p,.sub{color:var(--muted)}.hero p{max-width:560px;margin:auto}.pill{display:inline-block;border:1px solid #444;border-radius:99px;padding:6px 12px;font-size:10px;letter-spacing:.12em;margin-top:16px}
+.grid{display:grid;grid-template-columns:1.04fr .96fr;gap:18px;align-items:start}.panel{background:linear-gradient(145deg,rgba(28,28,28,.98),rgba(14,14,14,.98));border:1px solid #383838;border-radius:22px;padding:22px;box-shadow:0 18px 55px #0005}
+h2{font-size:17px;margin:0 0 4px}.sub{font-size:12px;margin:0 0 14px}
+.preview{position:relative;aspect-ratio:4/4.2;background:radial-gradient(circle,#111,#050505 70%);border:1px solid #393939;border-radius:17px;overflow:hidden;display:grid;place-items:center}
+.preview img,.preview video{width:100%;height:100%;object-fit:contain;display:none}
+.preview canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.placeholder{text-align:center;color:#888;padding:22px}.placeholder b{display:block;font-size:40px;margin-bottom:8px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.actions>*{width:100%;min-width:0}.file{user-select:none}
+input[type=file]{display:none}.status{font-size:12px;color:#aaa;min-height:20px;margin-top:10px}.error{color:#f0bcbc}.ok{color:#c9e6d1}
+.hint{font-size:11px;color:#777}.empty{min-height:260px;display:grid;place-items:center;text-align:center;color:#888;border:1px dashed #444;border-radius:14px;padding:20px}
+.results{display:grid;gap:8px}.section{font-size:10px;color:#999;letter-spacing:.16em;font-weight:800;margin:8px 0 0}
+.metric{background:#1c1c1c;border:1px solid #333;border-radius:12px;padding:11px}.mtop{display:flex;justify-content:space-between;gap:10px;font-size:12px}.mval{font-variant-numeric:tabular-nums}.metric small{display:block;color:#999;font-size:10px;margin-top:4px}
+.bar{height:4px;background:#333;border-radius:9px;margin-top:8px}.bar i{display:block;height:100%;background:#ddd;border-radius:9px}
+.note{background:#101010;border:1px solid #333;border-radius:12px;padding:12px;color:#999;font-size:11px;margin-top:11px}.note strong{color:#eee}
+footer{text-align:center;color:#777;font-size:11px;margin-top:24px}.hide{display:none!important}
+@media(max-width:760px){.wrap{width:min(100% - 24px,560px);padding-top:18px}.grid{grid-template-columns:1fr}.panel{padding:17px}.hero{margin-bottom:28px}.preview{aspect-ratio:1/1}.actions{gap:9px}.actions>*{font-size:13px;padding:12px 9px;min-height:54px}}
+@media(max-width:360px){.actions{grid-template-columns:1fr}.brand{font-size:17px}.panel{padding:14px}}
+</style>
+</head>
+<body><div class="wrap">
+<header><div class="brand">GLOW<span>METRIC</span></div><button id="lang" class="lang">ES / EN</button></header>
+<section class="hero"><div class="eyebrow" data-k="eyebrow">CONOCE TUS RASGOS</div><h1 data-k="headline">Descubre tu rostro.<br>A tu manera.</h1><p data-k="intro">Explora las proporciones visibles de tu rostro con un análisis gratuito y privado.</p><div class="pill" data-k="free">✦ 100% GRATIS · SIN CUENTA</div></section>
+<main class="grid">
+<section class="panel">
+<h2 data-k="scan">Estudio facial</h2><p class="sub" data-k="scanSub">Sube una foto de tu galería o usa la cámara.</p>
+<div class="preview"><div class="placeholder" id="placeholder"><b>◎</b><span data-k="placeholder">Tu foto aparecerá aquí</span></div><img id="photo" alt="Vista previa de tu foto"><video id="video" playsinline muted></video><canvas id="overlay"></canvas></div>
+<div class="actions">
+<label class="file" for="file" data-k="upload">↑ Elegir foto</label><input id="file" type="file" accept="image/*">
+<button id="camera" class="secondary" data-k="camera">◎ Abrir cámara</button>
+<button id="capture" class="secondary hide" data-k="capture">Tomar foto</button>
+<button id="stop" class="secondary hide" data-k="stop">Cerrar cámara</button>
+<button id="analyze" disabled data-k="analyze">Analizar foto</button>
+<button id="reset" class="secondary" data-k="reset">Reiniciar</button>
+</div>
+<div class="status" id="status" role="status" aria-live="polite"></div><p class="hint" data-k="hint">Usa una foto de frente, con buena luz y toda la cara visible.</p>
+</section>
+<section class="panel"><h2 data-k="report">Tu informe</h2><p class="sub" data-k="reportSub">Proporciones aproximadas; no es una puntuación de belleza.</p><div id="results" class="empty">Tus resultados aparecerán aquí.</div>
+<div class="note"><strong data-k="privacyTitle">Privacidad:</strong> <span data-k="privacy">La imagen se procesa en tu navegador y no se sube a un servidor.</span></div>
+<div class="note"><strong data-k="accuracyTitle">Precisión:</strong> <span data-k="accuracy">Son estimaciones de una imagen 2D, no medidas médicas ni centímetros reales.</span></div>
+</section></main>
+<footer data-k="footer">Tus rasgos no determinan tu valor. GlowMetric es gratis.</footer>
+</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+let lang="es",photoUrl=null,stream=null,landmarker=null;
+const words={
+es:{eyebrow:"CONOCE TUS RASGOS",headline:"Descubre tu rostro.<br>A tu manera.",intro:"Explora las proporciones visibles de tu rostro con un análisis gratuito y privado.",free:"✦ 100% GRATIS · SIN CUENTA",scan:"Estudio facial",scanSub:"Sube una foto de tu galería o usa la cámara.",placeholder:"Tu foto aparecerá aquí",upload:"↑ Elegir foto",camera:"◎ Abrir cámara",capture:"Tomar foto",stop:"Cerrar cámara",analyze:"Analizar foto",reset:"Reiniciar",hint:"Usa una foto de frente, con buena luz y toda la cara visible.",report:"Tu informe",reportSub:"Proporciones aproximadas; no es una puntuación de belleza.",empty:"Tus resultados aparecerán aquí.",privacyTitle:"Privacidad:",privacy:"La imagen se procesa en tu navegador y no se sube a un servidor.",accuracyTitle:"Precisión:",accuracy:"Son estimaciones de una imagen 2D, no medidas médicas ni centímetros reales.",footer:"Tus rasgos no determinan tu valor. GlowMetric es gratis.",choose:"Foto cargada. Pulsa «Analizar foto».",cameraOn:"Cámara activa. Coloca tu cara en el centro y toma la foto.",permission:"Permite el acceso a la cámara cuando el navegador lo pida.",cameraError:"No se pudo abrir la cámara. Abre GlowMetric desde un enlace HTTPS en Safari y permite el acceso.",noImage:"Primero elige una foto o toma una captura.",loading:"Cargando el detector facial…",modelError:"No se pudo cargar el detector. Abre GlowMetric desde un enlace HTTPS en Safari y comprueba tu conexión.",analyzing:"Analizando imagen…",noFace:"No se detectó una cara. Prueba una foto frontal y bien iluminada.",many:"Aparece más de una cara. Usa una foto con una sola persona.",done:"Análisis terminado.",resetDone:"Se borraron la foto y los resultados.",face:"Alto / ancho del rostro",eyes:"Distancia entre ojos / ancho facial",gap:"Separación interior de ojos / ancho facial",nose:"Ancho de nariz / ancho facial",mouth:"Ancho de boca / ancho facial",jaw:"Ancho de mandíbula / ancho facial",upper:"Tercio superior",middle:"Tercio medio",lower:"Tercio inferior",shape:"Contorno estimado",oval:"Ovalado",wide:"Más ancho",long:"Más alargado",ratio:"Proporción relativa; no centímetros.",segments:"Segmentos verticales aproximados.",shapeNote:"Descripción geométrica, no una categoría de belleza."},
+en:{eyebrow:"UNDERSTAND YOUR FEATURES",headline:"Discover your face.<br>On your terms.",intro:"Explore visible facial proportions with a free, private analysis.",free:"✦ 100% FREE · NO ACCOUNT",scan:"Face studio",scanSub:"Upload a photo from your gallery or use your camera.",placeholder:"Your photo will appear here",upload:"↑ Choose photo",camera:"◎ Open camera",capture:"Take photo",stop:"Close camera",analyze:"Analyze photo",reset:"Reset",hint:"Use a front-facing photo, good lighting and keep your full face visible.",report:"Your report",reportSub:"Approximate proportions; not a beauty score.",empty:"Your results will appear here.",privacyTitle:"Privacy:",privacy:"Your image is processed in your browser and is not uploaded to a server.",accuracyTitle:"Accuracy:",accuracy:"These are estimates from a 2D image, not medical measurements or real-world centimetres.",footer:"Your features do not define your worth. GlowMetric is free.",choose:"Photo loaded. Press “Analyze photo”.",cameraOn:"Camera is on. Center your face and take a photo.",permission:"Allow camera access when your browser asks.",cameraError:"Could not open the camera. Open GlowMetric from an HTTPS link in Safari and allow access.",noImage:"Choose a photo or take a capture first.",loading:"Loading face detector…",modelError:"Could not load the detector. Open GlowMetric from an HTTPS link in Safari and check your connection.",analyzing:"Analyzing image…",noFace:"No face detected. Try a front-facing, well-lit photo.",many:"More than one face found. Use a photo with one person.",done:"Analysis complete.",resetDone:"Photo and results cleared.",face:"Face height / width",eyes:"Eye span / face width",gap:"Inner eye gap / face width",nose:"Nose width / face width",mouth:"Mouth width / face width",jaw:"Jaw width / face width",upper:"Upper third",middle:"Middle third",lower:"Lower third",shape:"Estimated outline",oval:"Oval-like",wide:"Wider",long:"More elongated",ratio:"Relative ratio; not centimetres.",segments:"Approximate vertical segments.",shapeNote:"Geometric description, not a beauty category."}
+};
+function t(k){return words[lang][k]||k}
+function setStatus(k,cls){$("status").textContent=t(k);$("status").className="status "+(cls||"")}
+function translate(){document.documentElement.lang=lang;document.querySelectorAll("[data-k]").forEach(el=>el.innerHTML=t(el.dataset.k));$("lang").textContent=lang==="es"?"ES / EN":"EN / ES";if($("results").classList.contains("empty"))$("results").textContent=t("empty")}
+$("lang").addEventListener("click",()=>{lang=lang==="es"?"en":"es";translate()});translate();
+function stopCamera(){if(stream){stream.getTracks().forEach(x=>x.stop());stream=null}$("video").pause();$("video").srcObject=null;$("video").style.display="none";$("camera").classList.remove("hide");$("capture").classList.add("hide");$("stop").classList.add("hide")}
+function showImage(file){return new Promise((resolve,reject)=>{if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=URL.createObjectURL(file);const img=$("photo");img.onload=()=>{img.style.display="block";$("video").style.display="none";$("placeholder").classList.add("hide");$("analyze").disabled=false;setStatus("choose","ok");resolve()};img.onerror=()=>{setStatus("modelError","error");reject()};img.src=photoUrl})}
+$("file").addEventListener("change",async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(!f.type.startsWith("image/")){setStatus("modelError","error");return}stopCamera();try{await showImage(f)}catch(err){console.error(err)}e.target.value=""});
+$("camera").addEventListener("click",async()=>{
+if(!window.isSecureContext||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){setStatus("cameraError","error");return}
+try{setStatus("permission");stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false});const v=$("video");v.srcObject=stream;await v.play();$("photo").style.display="none";v.style.display="block";$("placeholder").classList.add("hide");$("camera").classList.add("hide");$("capture").classList.remove("hide");$("stop").classList.remove("hide");$("analyze").disabled=true;setStatus("cameraOn","ok")}catch(e){console.error(e);stopCamera();setStatus("cameraError","error")}
+});
+$("stop").addEventListener("click",()=>{stopCamera();$("status").textContent=lang==="es"?"Cámara cerrada. Puedes elegir otra foto.":"Camera closed. You can choose another photo."; $("status").className="status"});
+$("capture").addEventListener("click",()=>{const v=$("video");if(!stream||v.readyState<2){setStatus("cameraError","error");return}const c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;c.getContext("2d").drawImage(v,0,0);c.toBlob(async b=>{if(!b)return;stopCamera();try{await showImage(new File([b],"glowmetric-photo.jpg",{type:"image/jpeg"}))}catch(e){}}, "image/jpeg",.94)});
+function metric(name,val,note,bar){const d=document.createElement("div");d.className="metric";const top=document.createElement("div");top.className="mtop";const a=document.createElement("b");a.textContent=name;const b=document.createElement("span");b.className="mval";b.textContent=val;top.append(a,b);d.append(top);const s=document.createElement("small");s.textContent=note;d.append(s);if(bar!==undefined){const outer=document.createElement("div");outer.className="bar";const inner=document.createElement("i");inner.style.width=Math.max(2,Math.min(100,bar))+"%";outer.append(inner);d.append(outer)}return d}
+async function analyze(){
+const img=$("photo");if(!img.src||!img.complete||!img.naturalWidth){setStatus("noImage","error");return}
+if(!window.isSecureContext){setStatus(lang==="es"?"Para analizar, abre GlowMetric desde un enlace HTTPS en Safari. La vista previa de Archivos no ejecuta todas las funciones.":"To analyze, open GlowMetric from an HTTPS link in Safari. The Files preview does not run all features.","error");return}
+$("analyze").disabled=true;setStatus("loading");
+try{
+if(!landmarker){
+const mp=await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm");
+const vision=await mp.FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+landmarker=await mp.FaceLandmarker.createFromOptions(vision,{baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task"},runningMode:"IMAGE",numFaces:2});
+}
+setStatus("analyzing");const res=landmarker.detect(img);const faces=res.faceLandmarks||[];
+if(!faces.length){setStatus("noFace","error");return}if(faces.length>1){setStatus("many","error");return}
+const p=faces[0],dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),avg=ids=>ids.reduce((s,i)=>s+p[i].y,0)/ids.length;
+const fw=dist(p[234],p[454]),fh=dist(p[10],p[152]);if(!fw||!fh){setStatus("noFace","error");return}
+const pct=n=>Math.round(n*100)+"%",fr=fh/fw,eye=dist(p[33],p[263])/fw,gap=dist(p[133],p[362])/fw,nose=dist(p[129],p[358])/fw,mouth=dist(p[61],p[291])/fw,jaw=dist(p[172],p[397])/fw;
+const top=p[10].y,brow=avg([105,334]),noseY=avg([2,98,327]),chin=p[152].y,total=chin-top||1;
+const upper=(brow-top)/total,middle=(noseY-brow)/total,lower=(chin-noseY)/total;
+const shape=fr>1.48?t("long"):fr<1.22?t("wide"):t("oval");
+const root=$("results");root.className="results";root.innerHTML="";
+const addSection=s=>{const d=document.createElement("div");d.className="section";d.textContent=s;root.append(d)};
+addSection(lang==="es"?"PROPORCIONES FACIALES":"FACE PROPORTIONS");
+root.append(metric(t("face"),pct(fr),t("ratio"),fr*45),metric(t("shape"),shape,t("shapeNote")));
+addSection(lang==="es"?"RASGOS":"FEATURES");
+root.append(metric(t("eyes"),pct(eye),t("ratio"),eye*100),metric(t("gap"),pct(gap),t("ratio"),gap*100),metric(t("nose"),pct(nose),t("ratio"),nose*100),metric(t("mouth"),pct(mouth),t("ratio"),mouth*100),metric(t("jaw"),pct(jaw),t("ratio"),jaw*100));
+addSection(lang==="es"?"TERCIOS VERTICALES":"VERTICAL THIRDS");
+root.append(metric(t("upper"),pct(upper),t("segments"),upper*100),metric(t("middle"),pct(middle),t("segments"),middle*100),metric(t("lower"),pct(lower),t("segments"),lower*100));
+const cv=$("overlay"),box=$(".preview").getBoundingClientRect(),dpr=Math.max(1,window.devicePixelRatio||1);cv.width=Math.round(box.width*dpr);cv.height=Math.round(box.height*dpr);const c=cv.getContext("2d");c.clearRect(0,0,cv.width,cv.height);const scale=Math.min(box.width/img.naturalWidth,box.height/img.naturalHeight),drawW=img.naturalWidth*scale,drawH=img.naturalHeight*scale,offX=(box.width-drawW)/2,offY=(box.height-drawH)/2;c.fillStyle="rgba(255,255,255,.82)";for(const q of p){c.beginPath();c.arc((offX+q.x*drawW)*dpr,(offY+q.y*drawH)*dpr,Math.max(1.4,box.width/230)*dpr,0,Math.PI*2);c.fill()}
+setStatus("done","ok");
+}catch(e){console.error(e);setStatus("modelError","error")}
+finally{$("analyze").disabled=false}
+}
+$("analyze").addEventListener("click",analyze);
+$("reset").addEventListener("click",()=>{stopCamera();if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=null;$("photo").removeAttribute("src");$("photo").style.display="none";$("placeholder").classList.remove("hide");$("analyze").disabled=true;const cv=$("overlay");cv.getContext("2d").clearRect(0,0,cv.width,cv.height);$("results").className="empty";$("results").textContent=t("empty");setStatus("resetDone","ok")});
+window.addEventListener("beforeunload",stopCamera);
+})();
+</script>
+</body></html>
